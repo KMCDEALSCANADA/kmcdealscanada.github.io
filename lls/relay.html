@@ -1,1 +1,8 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>lls</title>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title>
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f')||'';
+if(!/^[a-z0-9-]+\.(mp4|jpg|png)$/.test(f)||!window.opener)return;
+const b=await (await fetch(f)).blob();
+window.opener.postMessage({kmcFile:b,name:f},'https://studio.youtube.com');
+document.body.textContent='sent';})();
+</script>
