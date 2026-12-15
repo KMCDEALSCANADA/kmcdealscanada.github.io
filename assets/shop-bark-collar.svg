@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Illustration of a small dog wearing a no-shock anti-bark collar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4e8"/>
+      <stop offset="1" stop-color="#ffe0bf"/>
+    </linearGradient>
+    <linearGradient id="dev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#111"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="230" fill="#ffffff" opacity=".55"/>
+  <!-- ears -->
+  <path d="M175 150 C140 210 150 300 205 315 C230 260 235 200 175 150Z" fill="#b8733a"/>
+  <path d="M425 150 C460 210 450 300 395 315 C370 260 365 200 425 150Z" fill="#b8733a"/>
+  <!-- head -->
+  <ellipse cx="300" cy="270" rx="125" ry="118" fill="#e8a565"/>
+  <ellipse cx="300" cy="320" rx="72" ry="55" fill="#fbe3c6"/>
+  <ellipse cx="300" cy="295" rx="24" ry="17" fill="#2b2118"/>
+  <path d="M300 312 v16 M300 328 c-10 10 -24 8 -30 0 M300 328 c10 10 24 8 30 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="252" cy="245" r="15" fill="#2b2118"/>
+  <circle cx="348" cy="245" r="15" fill="#2b2118"/>
+  <circle cx="257" cy="240" r="5" fill="#fff"/>
+  <circle cx="353" cy="240" r="5" fill="#fff"/>
+  <ellipse cx="225" cy="290" rx="15" ry="9" fill="#f29b8f" opacity=".6"/>
+  <ellipse cx="375" cy="290" rx="15" ry="9" fill="#f29b8f" opacity=".6"/>
+  <!-- body -->
+  <path d="M200 380 C190 470 200 540 220 600 H380 C400 540 410 470 400 380Z" fill="#e8a565"/>
+  <!-- collar strap -->
+  <path d="M195 385 C250 410 350 410 405 385 L408 410 C350 438 250 438 192 410Z" fill="#1f1f1f"/>
+  <path d="M200 393 C255 416 345 416 400 393" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+  <!-- device -->
+  <rect x="255" y="398" width="90" height="72" rx="16" fill="url(#dev)" stroke="#ff7a1a" stroke-width="4"/>
+  <rect x="270" y="413" width="60" height="30" rx="6" fill="#0d2a1c"/>
+  <text x="300" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#39e58c">5</text>
+  <circle cx="300" cy="456" r="5" fill="#ff7a1a"/>
+  <!-- gentle vibration waves -->
+  <g stroke="#ff7a1a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9">
+    <path d="M232 420 c-12 10 -12 26 0 36"/>
+    <path d="M214 410 c-20 18 -20 38 0 56"/>
+    <path d="M368 420 c12 10 12 26 0 36"/>
+    <path d="M386 410 c20 18 20 38 0 56"/>
+  </g>
+  <!-- no-shock badge -->
+  <g transform="translate(470 95)">
+    <circle r="62" fill="#ff7a1a"/>
+    <path d="M-6 -36 L-22 6 H-2 L-12 36 L22 -8 H2 L12 -36Z" fill="#fff"/>
+    <line x1="-40" y1="40" x2="40" y2="-40" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>
