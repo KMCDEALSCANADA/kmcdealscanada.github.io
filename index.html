@@ -67,7 +67,7 @@ h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-1px;line-height:1.1;font-wei
 section{padding:56px 0}
 
 .own{background:var(--soft)}
-.own .grid{grid-template-columns:repeat(3,1fr)}
+.own .grid{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center}
 @media(max-width:640px){.own .grid{grid-template-columns:1fr}}
 .own .ph{background:#fff}
 .price{font-size:20px;font-weight:900;margin-top:2px}
@@ -133,23 +133,18 @@ footer p{max-width:760px;margin:0 auto 10px}
       <p class="sub"><span data-en>Sold by us · free shipping across Canada</span><span data-fr>Vendu par nous · livraison gratuite au Canada</span></p>
       <div class="grid" style="margin-top:30px">
         <a class="card" href="https://buy.stripe.com/fZu5kv5iyeIX7ZXd9E1kA00" target="_blank" rel="noopener">
-          <div class="ph"><img src="assets/shop-pillow-plane.webp" alt="Hooded travel pillow" loading="lazy"><span class="ai" data-en>AI image</span><span class="ai" data-fr>Image IA</span></div>
+          <div class="ph"><img src="assets/shop-pillow-plane.webp" alt="Hooded travel pillow" loading="lazy"></div>
           <h3><span data-en>Hooded Travel Pillow</span><span data-fr>Oreiller de voyage à capuche</span></h3>
           <div class="price">34,99 $ <small>CAD</small></div>
           <div class="go"><span data-en>Buy now</span><span data-fr>Acheter</span></div>
         </a>
         <a class="card" href="https://buy.stripe.com/9B69AL7qG1Wb0xv8To1kA01" target="_blank" rel="noopener">
-          <div class="ph"><img src="assets/shop-kit-main.webp" alt="3-in-1 plane sleep kit" loading="lazy"><span class="ai" data-en>AI image</span><span class="ai" data-fr>Image IA</span></div>
+          <div class="ph"><img src="assets/shop-kit-main.webp" alt="3-in-1 plane sleep kit" loading="lazy"></div>
           <h3><span data-en>3-in-1 Plane Sleep Kit</span><span data-fr>Trousse de sommeil 3-en-1</span></h3>
           <div class="price">49,99 $ <small>CAD</small></div>
           <div class="go"><span data-en>Buy now</span><span data-fr>Acheter</span></div>
         </a>
-        <a class="card" href="https://buy.stripe.com/fZufZ9aCSdET4NL4D81kA02" target="_blank" rel="noopener">
-          <div class="ph"><img src="assets/shop-bark-collar.svg" alt="No-shock anti-bark collar for small dogs" loading="lazy"><span class="ai">Illustration</span></div>
-          <h3><span data-en>No-Shock Bark Collar · Small Dogs</span><span data-fr>Collier anti-aboiement sans choc</span></h3>
-          <div class="price">44,99 $ <small>CAD</small></div>
-          <div class="go"><span data-en>Buy now</span><span data-fr>Acheter</span></div>
-        </a>
+        
       </div>
       <p class="small-note"><span data-en>Secure payment by Stripe · 30-day returns ·</span><span data-fr>Paiement sécurisé par Stripe · retours sous 30 jours ·</span> <a href="policies.html"><span data-en>Shipping &amp; returns</span><span data-fr>Livraison et retours</span></a></p>
     </div>
@@ -164,7 +159,7 @@ footer p{max-width:760px;margin:0 auto 10px}
       <a href="https://www.facebook.com/profile.php?id=61591568380412" target="_blank" rel="noopener">Facebook</a>
       <a href="mailto:kmcdealscanada@gmail.com">Email</a>
     </div>
-    <p><span data-en>Some links are affiliate links: we may earn a commission at no extra cost to you. As an Amazon Associate, KMC Deals Canada earns from qualifying purchases. Prices and delivery are set by each store. Images marked AI or Illustration are not real photos.</span><span data-fr>Certains liens sont des liens d'affiliation : nous pouvons recevoir une commission sans frais pour vous. En tant que partenaire Amazon, KMC Deals Canada réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la livraison sont fixés par chaque vendeur. Les images marquées IA ou Illustration ne sont pas de vraies photos.</span></p>
+    <p><span data-en>Some links are affiliate links: we may earn a commission at no extra cost to you. As an Amazon Associate, KMC Deals Canada earns from qualifying purchases. Prices and delivery are set by each store. Product images are AI-generated scenes, not real photos: tap a product to see the actual item on the store page.</span><span data-fr>Certains liens sont des liens d'affiliation : nous pouvons recevoir une commission sans frais pour vous. En tant que partenaire Amazon, KMC Deals Canada réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la livraison sont fixés par chaque vendeur. Les images de produits sont des scènes générées par IA, pas de vraies photos : touchez un produit pour voir l'article réel sur la page du vendeur.</span></p>
     <p>© 2026 KMC Deals Canada · 9489-5661 Québec Inc. · <a href="policies.html" style="text-decoration:underline"><span data-en>Policies</span><span data-fr>Politiques</span></a></p>
   </div>
 </footer>
@@ -179,13 +174,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const rank=p=>{const i=ORDER.indexOf(p.id);return i<0?99:i};
 function goText(p){const fr=lang==="fr";if(p.merchant==="Amazon.ca")return fr?"Voir sur Amazon":"See on Amazon";return (fr?"Voir chez ":"See at ")+p.merchant}
 function aiTag(src){if(/assets\/ai-|homegym-life/.test(src))return lang==="fr"?"Image IA":"AI image";if(/assets\/(ill-|social-|post-|kmc-carhartt)/.test(src))return "Illustration";return ""}
-function card(p){const t=aiTag(p.photo);return `<a class="card" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener"><div class="ph"><img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">${t?`<span class="ai">${t}</span>`:""}</div><h3>${esc(p.name)}</h3><p>${esc(lang==="fr"?p.fr:p.en)}</p><div class="go">${goText(p)}</div></a>`}
+function card(p){const t=aiTag(p.photo);return `<a class="card" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener"><div class="ph"><img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></div><h3>${esc(p.name)}</h3><p>${esc(lang==="fr"?p.fr:p.en)}</p><div class="go">${goText(p)}</div></a>`}
 const TOP3=["astroai-b8","ocoopa-ut5-duoheat","astroai-snowbrush"];
 function renderTop3(){const fr=lang==="fr";document.getElementById("top3").innerHTML=TOP3.map((id,i)=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return"";const lbl=(fr?"Choix n° ":"Pick #")+(i+1);return `<a class="t3" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener"><img src="${esc(p.photo)}" alt="${esc(p.name)}"><div><small>${lbl}</small><b>${esc(p.name)}</b><span class="w">${esc(fr?p.fr:p.en)}</span><span class="go">${goText(p)}</span></div></a>`}).join("")}
 function render(){
  renderTop3();
  document.getElementById("chips").innerHTML=CATS.map(([k,en,fr])=>`<button class="chip${k===cat?" on":""}" data-cat="${k}">${lang==="fr"?fr:en}</button>`).join("");
- const list=PRODUCTS.filter(p=>p.photo&&!(cat==="all"&&TOP3.includes(p.id))&&(cat==="all"||p.cats.includes(cat))).sort((a,b)=>rank(a)-rank(b));
+ const list=PRODUCTS.filter(p=>p.photo&&!/assets\/(ill-|social-|post-|kmc-carhartt)|\.svg/.test(p.photo)&&!(cat==="all"&&TOP3.includes(p.id))&&(cat==="all"||p.cats.includes(cat))).sort((a,b)=>rank(a)-rank(b));
  document.getElementById("grid").innerHTML=list.slice(0,shown).map(card).join("");
  document.getElementById("more").style.display=list.length>shown?"flex":"none";
 }
