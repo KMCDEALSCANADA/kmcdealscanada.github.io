@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>relay2</title><meta name="robots" content="noindex">
+<script>
+(async()=>{const p=new URLSearchParams(location.search);
+const ok=['https://www.facebook.com','https://www.instagram.com','https://www.tiktok.com'];
+const t=p.get('t');if(!ok.includes(t)||!window.opener){document.body.textContent='no opener';return;}
+const ids=(p.get('ids')||'').split(',').filter(x=>/^\d{4,12}$/.test(x));
+const files=[];for(const id of ids){const b=await (await fetch('https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1080')).blob();files.push({blob:b,name:'kmc-'+id+'.jpg'});}
+window.opener.postMessage({kmcFiles:files},t);document.body.textContent='sent '+files.length;setTimeout(()=>window.close(),1500);})();
+</script>
